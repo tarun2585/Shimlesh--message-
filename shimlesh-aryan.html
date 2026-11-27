@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Good Morning Aryan 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fff0f5, #ffe0ec, #fff7fa);
+    color: #a04468;
+}
+
+/* Background decoration */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 20%, #ffffff90, transparent 35%),
+    radial-gradient(circle at 80% 80%, #ffb6d290, transparent 35%);
+    z-index: -1;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+}
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 23px;
+    text-align: center;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid #ffffff;
+    border-radius: 30px;
+    box-shadow: 0 15px 45px #e69ab64a;
+    backdrop-filter: blur(12px);
+    animation: cardAppear 1s ease;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.small-text {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #c46d90;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 35px;
+    color: #d45c8a;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 15px;
+    color: #a76883;
+    margin-bottom: 25px;
+}
+
+.main-heart {
+    font-size: 65px;
+    margin: 15px 0;
+    animation: heartbeat 1.4s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+button {
+    border: none;
+    padding: 15px 24px;
+    border-radius: 50px;
+    font-size: 15px;
+    color: white;
+    cursor: pointer;
+    background: linear-gradient(135deg, #ff80ab, #e75480);
+    box-shadow: 0 6px 18px #e7548050;
+    transition: .3s;
+    margin-top: 12px;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 10px 25px #e7548060;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Morning screen */
+
+#morningScreen {
+    animation: reveal 1.2s ease;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.flower {
+    font-size: 45px;
+    animation: flowerFloat 3s ease-in-out infinite;
+}
+
+@keyframes flowerFloat {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+}
+
+.goodMorning {
+    font-size: 40px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #ff70a6, #c74b85, #ff9ebf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 3px #ffb4ce); }
+    to { filter: drop-shadow(0 0 12px #ff8ab5); }
+}
+
+.message {
+    margin-top: 22px;
+    padding: 22px 16px;
+    border-radius: 20px;
+    background: #fff1f6;
+    color: #9f4c6d;
+    line-height: 1.8;
+    text-align: left;
+    font-size: 15px;
+    animation: reveal 1s ease;
+}
+
+.message h2 {
+    text-align: center;
+    color: #d45c8a;
+    margin-bottom: 15px;
+}
+
+.message p {
+    margin-bottom: 10px;
+}
+
+.message .ending {
+    text-align: center;
+    margin-top: 15px;
+    color: #d45c8a;
+    font-weight: bold;
+}
+
+/* Floating hearts */
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 5;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.sparkle {
+    position: fixed;
+    pointer-events: none;
+    animation: sparkle 1.2s ease-out forwards;
+    z-index: 5;
+}
+
+@keyframes sparkle {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #c27b98;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <!-- FIRST SCREEN -->
+        <div id="firstScreen">
+            <div class="small-text">A LITTLE SURPRISE FOR YOU ✨</div>
+
+            <div class="main-heart">💗</div>
+
+            <h1>Hello dear Aryan</h1>
+
+            <p class="subtitle">
+                Someone has a little morning surprise for you... 🌸
+            </p>
+
+            <button onclick="openSurprise()">
+                Open your surprise 💌
+            </button>
+        </div>
+
+        <!-- SECOND SCREEN -->
+        <div id="morningScreen" class="hidden">
+
+            <div class="flower">🌷🌸🌷</div>
+
+            <h1 class="goodMorning">
+                GOOD MORNING
+            </h1>
+
+            <h2 style="color:#d45c8a; margin:10px 0;">
+                Dear Aryan 💗
+            </h2>
+
+            <p class="subtitle">
+                May your day be as beautiful as these flowers ✨
+            </p>
+
+            <div style="font-size:35px; margin:15px;">
+                💕 🌸 🦋 💕
+            </div>
+
+            <button onclick="showMessage()">
+                One more surprise 💌
+            </button>
+
+            <!-- ROMANTIC MESSAGE -->
+            <div id="loveMessage" class="message hidden">
+
+                <h2>🌷 A little message for you 🌷</h2>
+
+                <p>
+                    Good morninggg Aryan ❤️
+                </p>
+
+                <p>
+                    Uth jao sleepyhead, ek nayi aur beautiful si morning
+                    tumhara wait kr rhi h ☀️
+                </p>
+
+                <p>
+                    Kaash tumhari morning ki shuruaat ek pyari si smile
+                    aur ek warm hug se ho... aur meri taraf se ek cute si
+                    good morning kiss bhi 😚💗
+                </p>
+
+                <p>
+                    Bas chahti hu aaj tumhara din bht acha jaye,
+                    tum hmesha khush rho, smile krte rho aur tumhari
+                    har chhoti si wish puri ho ✨
+                </p>
+
+                <p>
+                    Aur haan, busy day m bhi thoda sa time nikal kar
+                    khud ke liye smile kr lena... kyunki tumhari khushi
+                    bht precious h 🌸
+                </p>
+
+                <p class="ending">
+                    Have the sweetest morning & the loveliest day 💗
+                    <br><br>
+                    Lots of love & a little sunshine for you ☀️🌷
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="footer">
+            Made with love & lots of pink hearts 💕
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+/* Floating hearts & flowers */
+
+function createFloating() {
+
+    const emojis = ["💗", "💕", "💖", "🌸", "🌷", "🩷", "✨", "💐"];
+
+    const item = document.createElement("div");
+    item.className = "floating";
+    item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (18 + Math.random() * 25) + "px";
+    item.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 9000);
+}
+
+/* Sparkles */
+
+function createSparkle() {
+
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.innerText = "✨";
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 1200);
+}
+
+/* FIRST BUTTON */
+
+function open_surprise_animation() {
+
+    for(let i = 0; i < 30; i++) {
+        setTimeout(createFloating, i * 100);
+    }
+
+    setInterval(createFloating, 350);
+    setInterval(createSparkle, 500);
+}
+
+function open_surprise() {
+    document.getElementById("firstScreen").classList.add("hidden");
+    document.getElementById("morningScreen").classList.remove("hidden");
+    open_surprise_animation();
+}
+
+/* SECOND BUTTON */
+
+function show_message() {
+
+    const msg = document.getElementById("loveMessage");
+
+    msg.classList.remove("hidden");
+
+    for(let i = 0; i < 20; i++) {
+        setTimeout(createFloating, i * 120);
+    }
+
+    msg.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+/* Button function connections */
+
+function openSurprise() {
+    open_surprise();
+}
+
+function showMessage() {
+    show_message();
+}
+
+</script>
+
+</body>
+              </html>
+              
