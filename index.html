@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Good Morning Aryan 💗</title>
+<title>For Aryan 🌼</title>
 
 <style>
 * {
@@ -14,47 +14,43 @@
 }
 
 body {
-    min-height: 100vh;
-    overflow-x: hidden;
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #fff0f5, #ffe0ec, #fff7fa);
-    color: #a04468;
+    background: #f3f0e5;
+    color: #445a45;
+    overflow-x: hidden;
 }
-
-/* Background decoration */
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     background:
-    radial-gradient(circle at 20% 20%, #ffffff90, transparent 35%),
-    radial-gradient(circle at 80% 80%, #ffb6d290, transparent 35%);
+        radial-gradient(circle at 10% 15%, #ffffffa0, transparent 30%),
+        radial-gradient(circle at 90% 80%, #d5dfc4, transparent 35%);
     z-index: -1;
 }
 
-.container {
+.page {
     min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     padding: 25px 15px;
 }
 
 .card {
     width: 100%;
-    max-width: 430px;
-    padding: 35px 23px;
+    max-width: 460px;
+    background: #fffdf7;
+    border: 1px solid #e5e4d6;
+    border-radius: 28px;
+    padding: 25px 18px 30px;
     text-align: center;
-    background: rgba(255,255,255,0.65);
-    border: 1px solid #ffffff;
-    border-radius: 30px;
-    box-shadow: 0 15px 45px #e69ab64a;
-    backdrop-filter: blur(12px);
-    animation: cardAppear 1s ease;
+    box-shadow: 0 20px 50px #667b4c20;
+    animation: entrance 1s ease;
 }
 
-@keyframes cardAppear {
+@keyframes entrance {
     from {
         opacity: 0;
         transform: translateY(30px);
@@ -65,178 +61,295 @@ body::before {
     }
 }
 
-.small-text {
-    font-size: 13px;
-    letter-spacing: 3px;
-    color: #c46d90;
-    margin-bottom: 15px;
+.tag {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #82916b;
+    margin: 10px 0 15px;
 }
 
 h1 {
-    font-size: 35px;
-    color: #d45c8a;
-    margin-bottom: 12px;
+    color: #556c4d;
+    font-size: 29px;
+    margin-bottom: 10px;
 }
 
 .subtitle {
-    font-size: 15px;
-    color: #a76883;
-    margin-bottom: 25px;
-}
-
-.main-heart {
-    font-size: 65px;
-    margin: 15px 0;
-    animation: heartbeat 1.4s infinite;
-}
-
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.18); }
+    font-size: 14px;
+    line-height: 1.8;
+    color: #8a917b;
+    margin-bottom: 15px;
 }
 
 button {
     border: none;
-    padding: 15px 24px;
-    border-radius: 50px;
-    font-size: 15px;
+    padding: 14px 24px;
+    border-radius: 40px;
+    background: #71865d;
     color: white;
+    font-size: 14px;
     cursor: pointer;
-    background: linear-gradient(135deg, #ff80ab, #e75480);
-    box-shadow: 0 6px 18px #e7548050;
+    margin-top: 15px;
     transition: .3s;
-    margin-top: 12px;
+    box-shadow: 0 6px 18px #71865d35;
 }
 
 button:hover {
-    transform: translateY(-3px) scale(1.04);
-    box-shadow: 0 10px 25px #e7548060;
+    transform: translateY(-3px);
+    background: #586e48;
 }
 
 button:active {
     transform: scale(.96);
 }
 
+button:disabled {
+    opacity: .7;
+    cursor: default;
+}
+
 .hidden {
-    display: none;
+    display: none !important;
 }
 
-/* Morning screen */
+/* Tree scene */
 
-#morningScreen {
-    animation: reveal 1.2s ease;
+.scene {
+    width: 100%;
+    height: 340px;
+    margin: 15px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: linear-gradient(
+        180deg,
+        #e9eddf,
+        #f5f0df
+    );
 }
 
-@keyframes reveal {
+.sun {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    top: 25px;
+    right: 28px;
+    border-radius: 50%;
+    background: #e8c983;
+    box-shadow: 0 0 35px #e8c98380;
+    animation: sunGlow 3s infinite alternate;
+}
+
+@keyframes sunGlow {
     from {
-        opacity: 0;
-        transform: scale(.7);
+        box-shadow: 0 0 20px #e8c98350;
     }
+    to {
+        box-shadow: 0 0 45px #e8c983a0;
+    }
+}
+
+.ground {
+    position: absolute;
+    width: 100%;
+    height: 60px;
+    bottom: 0;
+    background: #d7dfc8;
+    border-radius: 50% 50% 0 0;
+}
+
+.tree {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+}
+
+/* Tree branches */
+
+.branch {
+    fill: none;
+    stroke: #89745b;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 12;
+    transition: stroke 1s;
+}
+
+.branch.small {
+    stroke-width: 7;
+}
+
+.tree.bloomed .branch {
+    stroke: #7d6a52;
+}
+
+/* Flowers */
+
+.flower {
+    position: absolute;
+    font-size: 28px;
+    opacity: 0;
+    transform: scale(0);
+    z-index: 3;
+}
+
+.tree.bloomed .flower {
+    animation: blossom .8s cubic-bezier(.2,1.5,.5,1) forwards;
+}
+
+@keyframes blossom {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-60deg);
+    }
+    70% {
+        transform: scale(1.3) rotate(15deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* Leaves */
+
+.leaf {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0;
+    transform: scale(0);
+}
+
+.tree.bloomed .leaf {
+    animation: leafAppear 1s ease forwards;
+}
+
+@keyframes leafAppear {
     to {
         opacity: 1;
         transform: scale(1);
     }
 }
 
-.flower {
-    font-size: 45px;
-    animation: flowerFloat 3s ease-in-out infinite;
+/* Tree coordinates */
+
+.f1 { left: 20%; top: 25%; animation-delay: .3s; }
+.f2 { left: 32%; top: 15%; animation-delay: .7s; }
+.f3 { left: 43%; top: 25%; animation-delay: 1.1s; }
+.f4 { left: 53%; top: 10%; animation-delay: 1.5s; }
+.f5 { left: 66%; top: 20%; animation-delay: 1.9s; }
+.f6 { left: 75%; top: 35%; animation-delay: 2.3s; }
+.f7 { left: 30%; top: 40%; animation-delay: 2.7s; }
+.f8 { left: 60%; top: 40%; animation-delay: 3.1s; }
+.f9 { left: 45%; top: 5%; animation-delay: 3.5s; }
+.f10 { left: 15%; top: 45%; animation-delay: 3.9s; }
+
+.l1 { left: 25%; top: 18%; animation-delay: .6s; }
+.l2 { left: 38%; top: 33%; animation-delay: 1.3s; }
+.l3 { left: 57%; top: 18%; animation-delay: 2s; }
+.l4 { left: 70%; top: 27%; animation-delay: 2.7s; }
+.l5 { left: 49%; top: 38%; animation-delay: 3.4s; }
+
+/* Text reveal */
+
+.reveal {
+    animation: textReveal 1.5s ease both;
 }
 
-@keyframes flowerFloat {
-    0%,100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-12px) rotate(5deg); }
-}
-
-.goodMorning {
-    font-size: 40px;
-    font-weight: bold;
-    background: linear-gradient(90deg, #ff70a6, #c74b85, #ff9ebf);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: glow 2s infinite alternate;
-}
-
-@keyframes glow {
-    from { filter: drop-shadow(0 0 3px #ffb4ce); }
-    to { filter: drop-shadow(0 0 12px #ff8ab5); }
-}
-
-.message {
-    margin-top: 22px;
-    padding: 22px 16px;
-    border-radius: 20px;
-    background: #fff1f6;
-    color: #9f4c6d;
-    line-height: 1.8;
-    text-align: left;
-    font-size: 15px;
-    animation: reveal 1s ease;
-}
-
-.message h2 {
-    text-align: center;
-    color: #d45c8a;
-    margin-bottom: 15px;
-}
-
-.message p {
-    margin-bottom: 10px;
-}
-
-.message .ending {
-    text-align: center;
-    margin-top: 15px;
-    color: #d45c8a;
-    font-weight: bold;
-}
-
-/* Floating hearts */
-
-.floating {
-    position: fixed;
-    bottom: -40px;
-    pointer-events: none;
-    animation: floatUp linear forwards;
-    z-index: 5;
-}
-
-@keyframes floatUp {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0;
-    }
-    10% {
-        opacity: 1;
-    }
-    100% {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
-}
-
-.sparkle {
-    position: fixed;
-    pointer-events: none;
-    animation: sparkle 1.2s ease-out forwards;
-    z-index: 5;
-}
-
-@keyframes sparkle {
+@keyframes textReveal {
     from {
-        transform: scale(0);
         opacity: 0;
+        transform: translateY(20px);
     }
     to {
-        transform: scale(1.5);
-        opacity: 0;
+        opacity: 1;
+        transform: translateY(0);
     }
+}
+
+.greeting {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    line-height: 1.5;
+    color: #657b53;
+    margin: 20px 0 10px;
+}
+
+.heart {
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.love-line {
+    color: #b27b64;
+    font-size: 17px;
+    line-height: 1.9;
+    margin-top: 10px;
+}
+
+/* Second message */
+
+.letter {
+    margin-top: 25px;
+    padding: 22px 17px;
+    border-radius: 22px;
+    background: #f3f2e8;
+    border: 1px solid #e5e3d2;
+    text-align: left;
+    color: #657052;
+    line-height: 1.9;
+    animation: textReveal 1.2s ease;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #71865d;
+    margin-bottom: 18px;
+    font-size: 22px;
+}
+
+.letter p {
+    margin-bottom: 13px;
+}
+
+.letter .ending {
+    text-align: center;
+    color: #9c8060;
+    font-weight: 600;
+    margin-top: 18px;
 }
 
 .footer {
-    margin-top: 25px;
+    margin-top: 22px;
     font-size: 12px;
-    color: #c27b98;
+    color: #a2a58e;
+}
+
+/* Falling flowers */
+
+.falling {
+    position: fixed;
+    top: -40px;
+    z-index: 10;
+    pointer-events: none;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    from {
+        transform: translateY(-5vh) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
 }
 
 </style>
@@ -244,185 +357,268 @@ button:active {
 
 <body>
 
-<div class="container">
-    <div class="card">
+<div class="page">
 
-        <!-- FIRST SCREEN -->
-        <div id="firstScreen">
-            <div class="small-text">A LITTLE SURPRISE FOR YOU ✨</div>
+<div class="card">
 
-            <div class="main-heart">💗</div>
+    <div class="tag">A LITTLE GARDEN OF FEELINGS 🌿</div>
 
-            <h1>Hello dear Aryan</h1>
+    <h1>For Someone Special</h1>
 
-            <p class="subtitle">
-                Someone has a little morning surprise for you... 🌸
-            </p>
+    <p class="subtitle">
+        Sometimes even a little love can make<br>
+        the most lifeless things bloom 🌱
+    </p>
 
-            <button onclick="openSurprise()">
-                Open your surprise 💌
-            </button>
-        </div>
+    <!-- TREE -->
 
-        <!-- SECOND SCREEN -->
-        <div id="morningScreen" class="hidden">
+    <div class="scene">
 
-            <div class="flower">🌷🌸🌷</div>
+        <div class="sun"></div>
+        <div class="ground"></div>
 
-            <h1 class="goodMorning">
-                GOOD MORNING
-            </h1>
+        <div class="tree" id="tree">
 
-            <h2 style="color:#d45c8a; margin:10px 0;">
-                Dear Aryan 💗
-            </h2>
+            <!-- Tree structure -->
 
-            <p class="subtitle">
-                May your day be as beautiful as these flowers ✨
-            </p>
+            <svg class="tree" viewBox="0 0 400 340">
 
-            <div style="font-size:35px; margin:15px;">
-                💕 🌸 🦋 💕
-            </div>
+                <path class="branch"
+                    d="M200 320
+                       C185 260 200 210 195 160
+                       C190 115 160 85 135 65"/>
 
-            <button onclick="showMessage()">
-                One more surprise 💌
-            </button>
+                <path class="branch"
+                    d="M195 180
+                       C220 140 255 110 285 85"/>
 
-            <!-- ROMANTIC MESSAGE -->
-            <div id="loveMessage" class="message hidden">
+                <path class="branch"
+                    d="M195 220
+                       C150 185 115 165 90 145"/>
 
-                <h2>🌷 A little message for you 🌷</h2>
+                <path class="branch small"
+                    d="M170 125 C145 115 125 100 115 80"/>
 
-                <p>
-                    Good morninggg Aryan ❤️
-                </p>
+                <path class="branch small"
+                    d="M245 130 C260 115 280 105 300 95"/>
 
-                <p>
-                    Uth jao sleepyhead, ek nayi aur beautiful si morning
-                    tumhara wait kr rhi h ☀️
-                </p>
+                <path class="branch small"
+                    d="M130 180 C110 165 95 155 80 150"/>
 
-                <p>
-                    Kaash tumhari morning ki shuruaat ek pyari si smile
-                    aur ek warm hug se ho... aur meri taraf se ek cute si
-                    good morning kiss bhi 😚💗
-                </p>
+                <path class="branch small"
+                    d="M210 160 C220 120 220 95 215 70"/>
 
-                <p>
-                    Bas chahti hu aaj tumhara din bht acha jaye,
-                    tum hmesha khush rho, smile krte rho aur tumhari
-                    har chhoti si wish puri ho ✨
-                </p>
+                <path class="branch small"
+                    d="M175 245 C150 230 130 215 115 200"/>
 
-                <p>
-                    Aur haan, busy day m bhi thoda sa time nikal kar
-                    khud ke liye smile kr lena... kyunki tumhari khushi
-                    bht precious h 🌸
-                </p>
+                <path class="branch small"
+                    d="M215 245 C240 225 265 205 280 185"/>
 
-                <p class="ending">
-                    Have the sweetest morning & the loveliest day 💗
-                    <br><br>
-                    Lots of love & a little sunshine for you ☀️🌷
-                </p>
+            </svg>
 
-            </div>
+            <!-- Flowers -->
 
-        </div>
+            <div class="flower f1">🌸</div>
+            <div class="flower f2">🌼</div>
+            <div class="flower f3">🌷</div>
+            <div class="flower f4">🌸</div>
+            <div class="flower f5">🌼</div>
+            <div class="flower f6">🌷</div>
+            <div class="flower f7">🌸</div>
+            <div class="flower f8">🌼</div>
+            <div class="flower f9">🌷</div>
+            <div class="flower f10">🌸</div>
 
-        <div class="footer">
-            Made with love & lots of pink hearts 💕
+            <!-- Leaves -->
+
+            <div class="leaf l1">🌿</div>
+            <div class="leaf l2">🍃</div>
+            <div class="leaf l3">🌿</div>
+            <div class="leaf l4">🍃</div>
+            <div class="leaf l5">🌿</div>
+
         </div>
 
     </div>
+
+    <!-- FIRST BUTTON -->
+
+    <button id="bloomButton" onclick="bloomTree()">
+        Make this tree bloom 🌸
+    </button>
+
+    <!-- GREETING AFTER FLOWERS -->
+
+    <div id="greeting" class="hidden">
+
+        <div class="reveal">
+
+            <div class="greeting">
+                Good morning Aryan ☀️
+            </div>
+
+            <div class="love-line">
+                I really love you,<br>
+                meri pyari ruthi dulhan 💗
+            </div>
+
+            <div style="font-size:28px; margin:15px 0;">
+                🌸 🦋 🌷 🤍 🫶🏻 🌼
+            </div>
+
+            <p class="subtitle">
+                May your day bloom with happiness,<br>
+                just like this little tree 🌿
+            </p>
+
+            <button onclick="openLetter()">
+                A little more from my heart 💌
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- SECOND SURPRISE -->
+
+    <div id="letter" class="letter hidden">
+
+        <h2>Good Morning, My Favourite Person 🌷</h2>
+
+        <p>
+            Good morninggg Aryan 🤍
+            Umeed h aaj tumhari morning ek pyari si smile ke
+            sath start ho... aur tumhara pura din bht acha jaye.
+        </p>
+
+        <p>
+            I really love you yrr, shyd har baar express nhi
+            kr pati but tum mere liye bht special ho.
+            Tumse baat krna, tumhari silly baatein aur
+            choti choti moments mere face pe smile le aate h 🥹
+        </p>
+
+        <p>
+            Aur agar tum mujhse naraz ho toh please aise
+            chup rehne ki jagah mujhse baat kr lena...
+            chahe thoda time le lena but misunderstanding ko
+            hum baat krke sort kr sakte h.
+        </p>
+
+        <p>
+            Please hamari special si jagah ko kabhi bhulna mat,
+            aur main bhi tumhari feelings ki respect krungi.
+            I just wish hum ek dusre ko samjhe, support kre
+            aur bina kisi ego ke ek dusre se baat krte rhe 🫂
+        </p>
+
+        <p>
+            Tum khush rho, smile krte rho aur apna dhyan
+            rkha kro... meri morning wish toh hmesha tumhare
+            liye happiness hi hogi 🌻
+        </p>
+
+        <p class="ending">
+            I really love you, Aryan 💗<br><br>
+            Have the most beautiful day 🌷✨🫶🏻
+        </p>
+
+    </div>
+
+    <div class="footer">
+        A little love, a little sunshine & a whole lot of flowers 🌼
+    </div>
+
+</div>
 </div>
 
 <script>
 
-/* Floating hearts & flowers */
+// TREE BLOOM ANIMATION
 
-function createFloating() {
+function bloomTree() {
 
-    const emojis = ["💗", "💕", "💖", "🌸", "🌷", "🩷", "✨", "💐"];
+    const tree = document.getElementById("tree");
+    const button = document.getElementById("bloomButton");
 
-    const item = document.createElement("div");
-    item.className = "floating";
-    item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    tree.classList.add("bloomed");
 
-    item.style.left = Math.random() * 100 + "vw";
-    item.style.fontSize = (18 + Math.random() * 25) + "px";
-    item.style.animationDuration = (4 + Math.random() * 5) + "s";
+    button.disabled = true;
+    button.innerText = "Look... it's blooming 🌷";
 
-    document.body.appendChild(item);
+    // Flower animation takes around 4 seconds
 
-    setTimeout(() => item.remove(), 9000);
+    setTimeout(() => {
+
+        document.getElementById("greeting")
+        .classList.remove("hidden");
+
+        document.getElementById("greeting")
+        .classList.add("reveal");
+
+        button.innerText = "Our little tree is blooming 💗";
+
+        flowerRain();
+
+    }, 4800);
+
 }
 
-/* Sparkles */
+// FLOWER RAIN
 
-function createSparkle() {
+function flowerRain() {
 
-    const sparkle = document.createElement("div");
-    sparkle.className = "sparkle";
-    sparkle.innerText = "✨";
+    const emojis = ["🌸", "🌷", "🌼", "💗", "🍃", "✨"];
 
-    sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.top = Math.random() * 100 + "vh";
+    for(let i = 0; i < 25; i++) {
 
-    document.body.appendChild(sparkle);
+        setTimeout(() => {
 
-    setTimeout(() => sparkle.remove(), 1200);
-}
+            const item = document.createElement("div");
 
-/* FIRST BUTTON */
+            item.className = "falling";
 
-function open_surprise_animation() {
+            item.innerText =
+                emojis[Math.floor(Math.random() * emojis.length)];
 
-    for(let i = 0; i < 30; i++) {
-        setTimeout(createFloating, i * 100);
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.fontSize = (18 + Math.random() * 18) + "px";
+            item.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+            document.body.appendChild(item);
+
+            setTimeout(() => item.remove(), 8000);
+
+        }, i * 180);
+
     }
 
-    setInterval(createFloating, 350);
-    setInterval(createSparkle, 500);
 }
 
-function open_surprise() {
-    document.getElementById("firstScreen").classList.add("hidden");
-    document.getElementById("morningScreen").classList.remove("hidden");
-    open_surprise_animation();
-}
+// SECOND SURPRISE
 
-/* SECOND BUTTON */
+function openLetter() {
 
-function show_message() {
+    const letter = document.getElementById("letter");
 
-    const msg = document.getElementById("loveMessage");
+    letter.classList.remove("hidden");
+    letter.classList.add("reveal");
 
-    msg.classList.remove("hidden");
+    flowerRain();
 
-    for(let i = 0; i < 20; i++) {
-        setTimeout(createFloating, i * 120);
-    }
+    setTimeout(() => {
 
-    msg.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-}
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
 
-/* Button function connections */
+    }, 150);
 
-function openSurprise() {
-    open_surprise();
-}
-
-function showMessage() {
-    show_message();
 }
 
 </script>
 
 </body>
-              </html>
-              
+                    </html>
+                    
